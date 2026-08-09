@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harshini | Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8fafc;
+            color: #172033;
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .nav-container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 15px;
+            color: #475569;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #111827;
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            padding: 80px 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-small {
+            font-size: 16px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 8vw, 82px);
+            line-height: 1;
+            margin-bottom: 25px;
+            letter-spacing: -3px;
+        }
+
+        .hero h1 span {
+            color: #4f46e5;
+        }
+
+        .hero-description {
+            max-width: 700px;
+            font-size: 20px;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #111827;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: #000000;
+        }
+
+        .btn-secondary {
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            background: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            border-color: #111827;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #4f46e5;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .section-description {
+            max-width: 700px;
+            color: #64748b;
+            margin-bottom: 45px;
+        }
+
+        .about {
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #64748b;
+            font-size: 17px;
+        }
+
+        .about-info {
+            display: grid;
+            gap: 15px;
+        }
+
+        .info-box {
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: #f8fafc;
+        }
+
+        .info-box strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .info-box span {
+            color: #64748b;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill {
+            padding: 10px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 50px;
+            background: white;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        .projects {
+            background: white;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 30px;
+            background: #ffffff;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+        }
+
+        .project-number {
+            color: #4f46e5;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .project-card h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .project-tech span {
+            font-size: 12px;
+            background: #f1f5f9;
+            padding: 6px 10px;
+            border-radius: 5px;
+        }
+
+        .project-link {
+            color: #4f46e5;
+            font-weight: bold;
+        }
+
+        /* =========================
+           EXPERIENCE
+        ========================== */
+
+        .experience-item {
+            border-left: 2px solid #e2e8f0;
+            padding: 0 0 35px 30px;
+            margin-bottom: 20px;
+        }
+
+        .experience-item h3 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .experience-date {
+            color: #4f46e5;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .experience-item p {
+            color: #64748b;
+        }
+
+        .contact {
+            background: #111827;
+            color: white;
+            text-align: center;
+        }
+
+        .contact .section-label {
+            color: #a5b4fc;
+        }
+
+        .contact .section-title {
+            color: white;
+        }
+
+        .contact-description {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: #cbd5e1;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            border: 1px solid #475569;
+            padding: 12px 20px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .contact-link:hover {
+            background: white;
+            color: #111827;
+        }
+
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+
+            .nav-container {
+                height: auto;
+                padding: 18px 0;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                min-height: 75vh;
+                padding: 60px 0;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .hero-description {
+                font-size: 17px;
+            }
+
+            section {
+                padding: 70px 0;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Harshini</div>
+
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+        </div>
+    </nav>
+    <section class="hero">
+
+        <div class="container">
+
+            <div class="hero-content">
+
+                <div class="hero-small">
+                    Hello, I'm
+                </div>
+                <h1>
+                    Harshini
+                </h1>
+                <p class="hero-description">
+                    A Computer Science student passionate about technology,
+                    software development, web applications, and automation solutions.
+                </p>
+
+                <div class="buttons">
+
+                    <a href="#projects" class="btn btn-primary">
+                        View My Projects
+                    </a>
+
+                    <a href="#contact" class="btn btn-secondary">
+                        Contact Me
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    <section id="about" class="about">
+
+        <div class="container">
+
+            <div class="about-grid">
+
+                <div class="about-text">
+                    <p>
+                        I'm a Computer Science student interested in software
+                        development, web technologies, automation, and
+                        problem solving.
+                    </p>
+
+                    <p>
+                        I enjoy learning by building practical projects and
+                        exploring new technologies. My goal is to continuously
+                        improve my technical skills and create solutions that
+                        are useful in the real world.
+                    </p>
+
+                </div>
+
+
+                <div class="about-info">
+
+                    <div class="info-box">
+                        <strong>Education</strong>
+                        <span>B.TECH Artificial Intelligence and Machine Learning</span>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>University</strong>
+                        <span>SRM Institute of Science and Technology</span>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>Location</strong>
+                        <span>Chennai,India</span>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>Email</strong>
+                        <span>harshininirmalkumar@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="skills">
+
+        <div class="container">
+
+            <div class="section-label">
+                Skills
+            </div>
+
+            <h2 class="section-title">
+                Technologies I work with
+            </h2>
+
+            <p class="section-description">
+                These are some of the technologies and tools I use while
+                learning and building projects.
+            </p>
+
+            <div class="skills-grid">
+                <div class="skill">HTML</div>
+                <div class="skill">CSS</div>
+                <div class="skill">JavaScript</div>
+                <div class="skill">Python</div>
+                <div class="skill">C language</div>
+                <div class="skill">GitHub</div>
+                <div class="skill">n8n</div>
+                <div class="skill">REST APIs</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+
+        <div class="container">
+
+            <div class="section-label">
+                Projects
+            </div>
+
+            <h2 class="section-title">
+                Things I've built
+            </h2>
+
+            <p class="section-description">
+                A selection of projects that demonstrate my technical
+                skills and interests.
+            </p>
+
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="project-number">
+                        PROJECT 01
+                    </div>
+                    <h3>
+                        LinkedIn Post Automation
+                    </h3>
+                    <p>
+                        An automation workflow that collects trending topics,
+                        generates professional LinkedIn content, prepares
+                        images, and helps streamline the publishing process.
+                    </p>
+
+                    <div class="project-tech">
+                        <span>n8n</span>
+                        <span>Telegram</span>
+                        <span>APIs</span>
+                        <span>AI</span>
+                    </div>
+                    <a
+                        href="https://www.linkedin.com/posts/harshini-nirmalkumar-657104426_globalcompetition-innovation-humancapital-activity-7489693388313755649-Y5bV?utm_source=share&utm_medium=member_desktop&rcm=ACoAAGveyqMBL7BFiTu7v5zA59Weh1AAfWo_YBw"
+                        target="_blank"
+                        class="project-link">
+                        View Project →
+                    </a>
+
+                </div>
+                <div class="project-card">
+                    <div class="project-number">
+                        PROJECT 02
+                    </div>
+                    <h3>
+                        Heardle Game
+                    </h3>
+                    <p>
+                        Developed a user-friendly web application, “Needle Drop,”
+                         designed to provide an interactive daily song-guessing 
+                         experience.
+                    </p>
+                    <div class="project-tech">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <a
+                        href="https://harshini346.github.io/needle-drop/"
+                        target="_blank"
+                        class="project-link">
+                        View Project →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+
+        <div class="container">
+
+            <div class="section-label">
+                Experience
+            </div>
+
+            <h2 class="section-title">
+                My experience
+            </h2>
+
+            <div class="experience-item">
+                <h3>
+                    Student / Intern
+                </h3>
+
+                <div class="experience-date">
+                    2025 – Present
+                </div>
+                <p>
+                    As a college student, I have gained hands-on experience through academic projects, 
+                    technical assignments, and collaborative activities.
+                    These experiences have helped me strengthen my technical skills, 
+                    problem-solving abilities, and confidence in applying what I learn.
+                </p>
+
+            </div>
+
+            <div class="experience-item">
+                <h3>
+                    College Project / Team Member
+                </h3>
+                <div class="experience-date">
+                    2025 - Present
+                </div>
+                <p>
+                    Participated in hackathons, gaining hands-on experience in developing 
+                    innovative solutions to real-world problems.
+                    Worked collaboratively with team members to brainstorm ideas, 
+                    solve challenges, and build practical prototypes.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+
+        <div class="container">
+
+            <div class="section-label">
+                Contact
+            </div>
+
+            <h2 class="section-title">
+                Let's connect
+            </h2>
+
+            <p class="contact-description">
+                I'm always interested in learning, collaborating, and
+                exploring new opportunities.
+            </p>
+
+            <div class="contact-links">
+                <a
+                    href="mailto:harshininirmalkumar@gmail.com"
+                    class="contact-link">
+                    Email
+                </a>
+                <a
+                    href="https://www.linkedin.com/"
+                    target="_blank"
+                    class="contact-link">
+                    LinkedIn
+                </a>
+                <a
+                    href="https://github.com/harshini346"
+                    target="_blank"
+                    class="contact-link">
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+    <footer>
+        © 2026 Harshini. All rights reserved.
+    </footer>
+    <script>
+        const year = new Date().getFullYear();
+        const footer = document.querySelector("footer");
+        if (footer) {
+            footer.innerHTML =
+                "© " + year + " Harshini. All rights reserved.";
+        }
+    </script>
+</body>
+</html>
